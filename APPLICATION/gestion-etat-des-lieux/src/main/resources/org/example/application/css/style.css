@@ -1,0 +1,78 @@
+/* --- STYLE GLOBAL --- */
+.root {
+    -fx-font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+/* --- ONGLETS MODERNES (TabPane) --- */
+.tab-pane .tab-header-area .tab-header-background {
+    -fx-background-color: #ffffff;
+}
+
+.tab-pane .tab {
+    -fx-background-color: #f1f5f9;
+    -fx-background-radius: 6 6 0 0;
+    -fx-padding: 10 20 10 20;
+    -fx-text-fill: #64748b;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.tab-pane .tab:selected {
+    -fx-background-color: #1676f3;
+    -fx-text-fill: #ffffff;
+}
+
+/* --- TEXTS & TEXTAREAS --- */
+.text-field, .text-area {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #cbd5e1;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 8;
+    -fx-text-fill: #0f172a;
+}
+.text-field:focused, .text-area:focused {
+    -fx-border-color: #1676f3;
+    -fx-border-width: 1.5px;
+}
+
+/* --- ZONE PHOTO POINTILLÉE --- */
+.zone-photo-vide {
+    -fx-background-color: #f8f9fa;
+    -fx-border-color: #cbd5e1;
+    -fx-border-style: dashed;
+    -fx-border-width: 2px;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+.zone-photo-vide:hover {
+    -fx-background-color: #f1f5f9;
+    -fx-border-color: #1676f3;
+}
+
+/* --- BOUTONS --- */
+.btn-principal {
+    -fx-background-color: #1676f3;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+.btn-principal:hover {
+    -fx-background-color: #1d4ed8;
+}
+
+.btn-secondaire {
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #475569;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+.btn-secondaire:hover {
+    -fx-background-color: #f1f5f9;
+}

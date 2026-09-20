@@ -1,0 +1,97 @@
+=  CAHIER DES CHARGES : Application de Gestion d'État des Lieux
+:toc: macro
+:toc-title: Table des matières
+:toclevels: 3
+:sectnums:
+
+toc::[]
+
+---
+
+== Présentation Générale du Projet
+
+=== Contexte
+la réalisation de l'état des lieux (entrée ou sortie) est une étape légale cruciale mais souvent fastidieuse. Ce projet vise à moderniser ce processus à l'aide d'une application de bureau intuitive, permettant de dématérialiser la saisie des informations et de générer instantanément un rapport propre et imprimable.
+
+=== Objectifs du système
+* *Fiabiliser la saisie :* Éliminer les risques de perte de données ou d'écriture illisible.
+* *Optimiser le temps :* Permettre un enchaînement fluide entre l'identification du locataire et l'inspection pièce par pièce.
+* *Zéro papier à la saisie :* Générer un fichier d'impression standardisé directement exploitable.
+
+---
+
+== Description Fonctionnelle (Le Parcours Utilisateur)
+
+L'application est découpée en *3 modules fonctionnels majeurs* respectant l'architecture logicielle standard MVC (Modèle-Vue-Contrôleur) :
+
+=== Module 1 : Identification et Initialisation (Écran Formulaire)
+L'utilisateur ouvre l'application sur un écran d'accueil épuré.
+
+* *Champs obligatoires :* Saisie du _Nom complet du locataire_ et de l'_Adresse du bien_.
+* *Automatisation :* Capture automatique de la date système du jour de la visite (format `jj/mm/aaaa`).
+* *Contrôle de surface :* Blocage et avertissement si l'un des champs requis est laissé vide.
+* *Action :* Bouton de transition vers l'étape suivante.
+
+=== Module 2 : Grille d'Inspection Dynamique (Écran Inspection)
+Le système génère automatiquement un environnement d'inspection basé sur une configuration de pièces préremplies par défaut (Cuisine, Chambre, etc.).
+
+* *Affichage des données fixes :* Rappel des informations du locataire et du bien en en-tête.
+* *Navigation ergonomique :* Intégration d'une zone défilante (`ScrollPane`) pour s'adapter à toutes les tailles d'écrans.
+* *Composants de saisie par élément (Murs, Plafond, Sols, Électricité) :*
+** Un menu déroulant (`ComboBox`) proposant 4 états standardisés (_Très bon état, Bon état, État d'usage, Mauvais état_).
+** Un champ de texte libre (`TextField`) pour ajouter des commentaires spécifiques ou l'inventaire des anomalies.
+* *Persistance en mémoire :* Sauvegarde en temps réel des modifications à chaque interaction utilisateur.
+
+=== Module 3 : Moteur de Rendu et Clôture (Service Rapport)
+* *Action :* Un bouton "Générer le Récapitulatif" clôture l'inspection.
+* *Génération de livrable :* Extraction des données de la mémoire pour créer un fichier physique standardisé nommé `Rapport_Etat_Des_Lieux.html`.
+* *Rendue visuel :* Mise en page automatique du rapport avec un design épuré (CSS embarqué, badges de couleur pour les états, tableaux structurés par pièce), prêt pour une impression papier A4 ou une sauvegarde PDF.
+
+---
+
+== Architecture Technique et Environnement
+
+Pour garantir la pérennité et la sécurité du logiciel, les choix techniques se portent sur les versions les plus récentes et robustes des technologies Java :
+
+[cols="1,2,2", options="header"]
+|===
+| Composant | Technologie retenue | Rôle
+
+| *Langage*
+| Java 26 (OpenJDK)
+| Cœur logique et sécurité renforcée
+
+| *Framework Graphique*
+| JavaFX 26.0.1
+| Gestion des fenêtres, scènes et contrôles natifs
+
+| *Outil de Design*
+| Gluon Scene Builder
+| Maquettage visuel dissocié du code (fichiers `.fxml`)
+
+| *Gestionnaire de build*
+| Maven
+| Centralisation des dépendances et compilation automatisée
+
+| *Architecture*
+| Pattern MVC
+| Séparation stricte des données (`data`), du visuel (`views`) et de la logique (`controller`)
+|===
+
+---
+
+== Contraintes et Critères d'Acceptabilité
+
+=== Contraintes techniques
+* L'application doit s'exécuter de manière native sur les systèmes d'exploitation courants (Windows, macOS) sans plantage lié aux accès de sécurité natifs (utilisation requise de l'argument `--enable-native-access`).
+* Aucune perte de données ne doit survenir lors du passage d'un écran à l'autre.
+
+=== Évolutions futures prévues (Hors Périmètre actuel)
+[NOTE]
+====
+Ces points constituent la feuille de route pour la version 2.0 du logiciel.
+====
+
+1. Connexion à une base de données (SQLite/MySQL) pour sauvegarder l'historique des rapports.
+2. Possibilité d'ajouter/supprimer des pièces et des éléments directement depuis l'interface graphique.
+3. Ajout d'un module de signature électronique directement sur l'écran d'inspection.

@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- Informations du projet -->
+    <groupId>org.example</groupId>
+    <artifactId>application</artifactId>
+    <version>1.0-SNAPSHOT</version>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+        <javafx.version>21</javafx.version>
+    </properties>
+
+    <dependencies>
+        <!-- JavaFX Controls -->
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-controls</artifactId>
+            <version>${javafx.version}</version>
+        </dependency>
+
+        <!-- JavaFX FXML -->
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-fxml</artifactId>
+            <version>${javafx.version}</version>
+        </dependency>
+
+        <!-- OpenPDF (génération de rapports PDF) -->
+        <dependency>
+            <groupId>com.github.librepdf</groupId>
+            <artifactId>openpdf</artifactId>
+            <version>1.3.30</version>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+
+            <!-- ═══════════════════════════════════════════════════════════
+                 PLUGIN 1 — Compilation Java 17
+                 ═══════════════════════════════════════════════════════════ -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.11.0</version>
+                <configuration>
+                    <source>${maven.compiler.source}</source>
+                    <target>${maven.compiler.target}</target>
+                </configuration>
+            </plugin>
+
+            <!-- ═══════════════════════════════════════════════════════════
+                 PLUGIN 2 — JavaFX (pour lancer avec : mvn javafx:run)
+                 ═══════════════════════════════════════════════════════════ -->
+            <plugin>
+                <groupId>org.openjfx</groupId>
+                <artifactId>javafx-maven-plugin</artifactId>
+                <version>0.0.8</version>
+                <executions>
+                    <execution>
+                        <id>default-cli</id>
+                        <configuration>
+                            <!-- Point d'entrée JavaFX -->
+                            <mainClass>org.example.application.Main</mainClass>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- ═══════════════════════════════════════════════════════════
+                 PLUGIN 3 — Fat JAR avec maven-shade-plugin
+                 Regroupe TOUTES les dépendances (JavaFX, OpenPDF...) dans
+                 un seul fichier : target/application-fat.jar
+                 IMPORTANT : on utilise Launcher comme mainClass (pas Main)
+                 car JavaFX ne se lance pas correctement depuis un fat JAR
+                 si la classe hérite directement d'Application.
+                 ═══════════════════════════════════════════════════════════ -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-shade-plugin</artifactId>
+                <version>3.5.1</version>
+                <executions>
+                    <execution>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>shade</goal>
+                        </goals>
+                        <configuration>
+                            <createDependencyReducedPom>false</createDependencyReducedPom>
+                            <shadedArtifactAttached>false</shadedArtifactAttached>
+                            <finalName>application-fat</finalName>
+                            <transformers>
+                                <!-- Point d'entrée : Launcher (pas Main !) -->
+                                <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
+                                    <mainClass>org.example.application.Launcher</mainClass>
+                                </transformer>
+                                <!-- Fusionne les fichiers META-INF/services (requis pour JavaFX) -->
+                                <transformer implementation="org.apache.maven.plugins.shade.resource.ServicesResourceTransformer"/>
+                            </transformers>
+                            <filters>
+                                <!-- Supprime les signatures cryptographiques des JARs tiers
+                                     (sinon Java lève une SecurityException au démarrage) -->
+                                <filter>
+                                    <artifact>*:*</artifact>
+                                    <excludes>
+                                        <exclude>META-INF/*.SF</exclude>
+                                        <exclude>META-INF/*.DSA</exclude>
+                                        <exclude>META-INF/*.RSA</exclude>
+                                        <exclude>META-INF/MANIFEST.MF</exclude>
+                                    </excludes>
+                                </filter>
+                            </filters>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- ═══════════════════════════════════════════════════════════
+                 PLUGIN 4 — Launch4j : fat JAR → MonApplication.exe
+                 Le .exe sera généré dans : target/GestionEtatDesLieux.exe
+                 L'utilisateur doit avoir Java 17+ installé sur sa machine.
+                 ═══════════════════════════════════════════════════════════ -->
+            <plugin>
+                <groupId>com.akathist.maven.plugins.launch4j</groupId>
+                <artifactId>launch4j-maven-plugin</artifactId>
+                <version>2.5.1</version>
+                <executions>
+                    <execution>
+                        <id>create-exe</id>
+                        <!-- Se lance APRÈS la phase package (après le fat JAR) -->
+                        <phase>package</phase>
+                        <goals>
+                            <goal>launch4j</goal>
+                        </goals>
+                        <configuration>
+                            <!-- "gui" = pas de fenêtre console noire derrière l'appli -->
+                            <headerType>gui</headerType>
+
+                            <!-- Nom et emplacement du .exe généré -->
+                            <outfile>target/GestionEtatDesLieux.exe</outfile>
+
+                            <!-- Le fat JAR produit par le plugin précédent -->
+                            <jar>target/application-fat.jar</jar>
+
+                            <!-- ICI : Mis à jour avec le nom de ta nouvelle icône carrée convertie -->
+                            <icon>src/main/resources/images/logo-cij-copie.ico</icon>
+
+                            <!-- Version Java minimum requise sur la machine de l'utilisateur -->
+                            <jre>
+                                <minVersion>17</minVersion>
+                            </jre>
+
+                            <!-- Métadonnées Windows (clic droit → Propriétés sur le .exe) -->
+                            <versionInfo>
+                                <fileVersion>1.0.0.0</fileVersion>
+                                <txtFileVersion>1.0.0.0</txtFileVersion>
+                                <fileDescription>IMMO-PRO - Constat d'État des Lieux</fileDescription>
+                                <copyright>Copyright 2026</copyright>
+                                <productVersion>1.0.0.0</productVersion>
+                                <txtProductVersion>1.0.0.0</txtProductVersion>
+                                <productName>Gestion État des Lieux</productName>
+                                <internalName>gestion-etat-des-lieux</internalName>
+                                <originalFilename>GestionEtatDesLieux.exe</originalFilename>
+                            </versionInfo>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+        </plugins>
+    </build>
+</project>

@@ -1,0 +1,336 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<StackPane prefHeight="750.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.application.controller.InspectionController">
+    <children>
+
+        <ScrollPane fitToWidth="true" style="-fx-background-color: #F4F6F9;">
+            <content>
+                <VBox spacing="25.0" style="-fx-background-color: #F4F6F9;">
+                    <padding>
+                        <Insets bottom="25.0" left="25.0" right="25.0" top="25.0" />
+                    </padding>
+                    <children>
+
+                        <HBox alignment="CENTER_LEFT" spacing="20.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #E2E8F0; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 15 20;">
+                            <children>
+                                <ImageView fx:id="imgLogoCIJ" fitHeight="60.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true" />
+                                <VBox alignment="CENTER_LEFT" spacing="3.0">
+                                    <children>
+                                        <Label text="CONSTAT D'ÉTAT DES LIEUX RÉGLEMENTAIRE" textFill="#1A365D">
+                                            <font>
+                                                <Font name="System Bold" size="18.0" />
+                                            </font>
+                                        </Label>
+                                        <Label text="Suivi, évaluation métrique et validation de l'état du logement" textFill="#6C757D">
+                                            <font>
+                                                <Font size="12.0" />
+                                            </font>
+                                        </Label>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </HBox>
+
+                        <VBox spacing="12.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #E2E8F0; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 20; -fx-border-width: 1 1 1 4; -fx-border-color: #E2E8F0 #E2E8F0 #E2E8F0 #0D6EFD;">
+                            <children>
+                                <Label text="🔑 SECTION 1 : ACCÈS AU LOGEMENT" textFill="#0D6EFD">
+                                    <font>
+                                        <Font name="System Bold" size="14.0" />
+                                    </font>
+                                </Label>
+                                <TableView fx:id="tableAcces" minHeight="160.0" prefHeight="180.0" style="-fx-focus-color: transparent;" />
+                            </children>
+                        </VBox>
+
+                        <VBox spacing="12.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #E2E8F0; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 20; -fx-border-width: 1 1 1 4; -fx-border-color: #E2E8F0 #E2E8F0 #E2E8F0 #198754;">
+                            <children>
+                                <Label text="🛋️ SECTION 2 : ESPACES COMMUNS (SALON / CUISINE)" textFill="#198754">
+                                    <font>
+                                        <Font name="System Bold" size="14.0" />
+                                    </font>
+                                </Label>
+                                <TableView fx:id="tableSalonCuisine" minHeight="180.0" prefHeight="220.0" style="-fx-focus-color: transparent;" />
+
+                                <VBox spacing="10.0" style="-fx-padding: 5 0 5 0;">
+                                    <children>
+                                        <Label style="-fx-font-weight: bold; -fx-font-size: 12;" text="📋 États de structure (Espaces Communs)" textFill="#495057" />
+                                        <HBox spacing="15.0">
+                                            <children>
+                                                <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                                                    <children>
+                                                        <Label style="-fx-font-size: 11;" text="État du sol" textFill="#555555" />
+                                                        <TextField fx:id="txtSolSec2" prefHeight="32.0" promptText="Commentaire sol..." />
+                                                    </children>
+                                                </VBox>
+                                                <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                                                    <children>
+                                                        <Label style="-fx-font-size: 11;" text="État de la menuiserie" textFill="#555555" />
+                                                        <TextField fx:id="txtMenuiserieSec2" prefHeight="32.0" promptText="Commentaire fenêtres, portes..." />
+                                                    </children>
+                                                </VBox>
+                                                <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                                                    <children>
+                                                        <Label style="-fx-font-size: 11;" text="État du mur" textFill="#555555" />
+                                                        <TextField fx:id="txtMurSec2" prefHeight="32.0" promptText="Commentaire peintures, murs..." />
+                                                    </children>
+                                                </VBox>
+                                            </children>
+                                        </HBox>
+                                        <HBox spacing="15.0">
+                                            <children>
+                                                <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                                                    <children>
+                                                        <Label style="-fx-font-size: 11;" text="État du plafond" textFill="#555555" />
+                                                        <TextField fx:id="txtPlafondSec2" prefHeight="32.0" promptText="Commentaire plafond..." />
+                                                    </children>
+                                                </VBox>
+                                                <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                                                    <children>
+                                                        <Label style="-fx-font-size: 11;" text="État du chauffage" textFill="#555555" />
+                                                        <TextField fx:id="txtChauffageSec2" prefHeight="32.0" promptText="Commentaire radiateur..." />
+                                                    </children>
+                                                </VBox>
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                </VBox>
+
+                                <VBox spacing="6.0">
+                                    <children>
+                                        <Label style="-fx-font-weight: bold; -fx-font-size: 11;" text="Observations additionnelles (Espaces Communs)" textFill="#495057" />
+                                        <TextArea fx:id="txtCommentaireSec2" prefHeight="65.0" promptText="Saisir vos remarques particulières pour le salon ou la cuisine..." wrapText="true" />
+                                    </children>
+                                </VBox>
+                            </children>
+                        </VBox>
+
+                        <VBox spacing="12.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #E2E8F0; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 20; -fx-border-width: 1 1 1 4; -fx-border-color: #E2E8F0 #E2E8F0 #E2E8F0 #0D9488;">
+                            <children>
+                                <Label text="🚿 SECTION 3 : SANITAIRES" textFill="#0D9488">
+                                    <font>
+                                        <Font name="System Bold" size="14.0" />
+                                    </font>
+                                </Label>
+                                <TableView fx:id="tableSanitaires" minHeight="160.0" prefHeight="180.0" style="-fx-focus-color: transparent;" />
+
+                                <VBox spacing="10.0" style="-fx-padding: 5 0 5 0;">
+                                    <children>
+                                        <Label style="-fx-font-weight: bold; -fx-font-size: 12;" text="📋 États de structure (Sanitaires)" textFill="#495057" />
+                                        <HBox spacing="15.0">
+                                            <children>
+                                                <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                                                    <children>
+                                                        <Label style="-fx-font-size: 11;" text="État du sol" textFill="#555555" />
+                                                        <TextField fx:id="txtSolSec3" prefHeight="32.0" promptText="Commentaire sol..." />
+                                                    </children>
+                                                </VBox>
+                                                <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                                                    <children>
+                                                        <Label style="-fx-font-size: 11;" text="État de la menuiserie" textFill="#555555" />
+                                                        <TextField fx:id="txtMenuiserieSec3" prefHeight="32.0" promptText="Commentaire fenêtres, portes..." />
+                                                    </children>
+                                                </VBox>
+                                                <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                                                    <children>
+                                                        <Label style="-fx-font-size: 11;" text="État du mur" textFill="#555555" />
+                                                        <TextField fx:id="txtMurSec3" prefHeight="32.0" promptText="Commentaire peintures, faïence..." />
+                                                    </children>
+                                                </VBox>
+                                            </children>
+                                        </HBox>
+                                        <HBox spacing="15.0">
+                                            <children>
+                                                <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                                                    <children>
+                                                        <Label style="-fx-font-size: 11;" text="État du plafond" textFill="#555555" />
+                                                        <TextField fx:id="txtPlafondSec3" prefHeight="32.0" promptText="Commentaire plafond..." />
+                                                    </children>
+                                                </VBox>
+                                                <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                                                    <children>
+                                                        <Label style="-fx-font-size: 11;" text="État du chauffage" textFill="#555555" />
+                                                        <TextField fx:id="txtChauffageSec3" prefHeight="32.0" promptText="Commentaire radiateur..." />
+                                                    </children>
+                                                </VBox>
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                </VBox>
+
+                                <VBox spacing="6.0">
+                                    <children>
+                                        <Label style="-fx-font-weight: bold; -fx-font-size: 11;" text="Observations additionnelles (Sanitaires)" textFill="#495057" />
+                                        <TextArea fx:id="txtCommentaireSec3" prefHeight="65.0" promptText="Saisir vos remarques particulières concernant les sanitaires ou la salle de bain..." wrapText="true" />
+                                    </children>
+                                </VBox>
+                            </children>
+                        </VBox>
+
+                        <VBox spacing="12.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #E2E8F0; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 20; -fx-border-width: 1 1 1 4; -fx-border-color: #E2E8F0 #E2E8F0 #E2E8F0 #E67E22;">
+                            <children>
+                                <Label text="🛏️ SECTION 4 : CHAMBRE PRIVÉE" textFill="#E67E22">
+                                    <font>
+                                        <Font name="System Bold" size="14.0" />
+                                    </font>
+                                </Label>
+                                <TableView fx:id="tableChambre" minHeight="160.0" prefHeight="180.0" style="-fx-focus-color: transparent;" />
+
+                                <VBox spacing="10.0" style="-fx-padding: 5 0 5 0;">
+                                    <children>
+                                        <Label style="-fx-font-weight: bold; -fx-font-size: 12;" text="📋 États de structure (Chambre)" textFill="#495057" />
+                                        <HBox spacing="15.0">
+                                            <children>
+                                                <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                                                    <children>
+                                                        <Label style="-fx-font-size: 11;" text="État du sol" textFill="#555555" />
+                                                        <TextField fx:id="txtSolSec4" prefHeight="32.0" promptText="Commentaire sol..." />
+                                                    </children>
+                                                </VBox>
+                                                <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                                                    <children>
+                                                        <Label style="-fx-font-size: 11;" text="État de la menuiserie" textFill="#555555" />
+                                                        <TextField fx:id="txtMenuiserieSec4" prefHeight="32.0" promptText="Commentaire fenêtres, volets..." />
+                                                    </children>
+                                                </VBox>
+                                                <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                                                    <children>
+                                                        <Label style="-fx-font-size: 11;" text="État du mur" textFill="#555555" />
+                                                        <TextField fx:id="txtMurSec4" prefHeight="32.0" promptText="Commentaire peintures, papiers peints..." />
+                                                    </children>
+                                                </VBox>
+                                            </children>
+                                        </HBox>
+                                        <HBox spacing="15.0">
+                                            <children>
+                                                <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                                                    <children>
+                                                        <Label style="-fx-font-size: 11;" text="État du plafond" textFill="#555555" />
+                                                        <TextField fx:id="txtPlafondSec4" prefHeight="32.0" promptText="Commentaire plafond..." />
+                                                    </children>
+                                                </VBox>
+                                                <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                                                    <children>
+                                                        <Label style="-fx-font-size: 11;" text="État du chauffage" textFill="#555555" />
+                                                        <TextField fx:id="txtChauffageSec4" prefHeight="32.0" promptText="Commentaire radiateur..." />
+                                                    </children>
+                                                </VBox>
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                </VBox>
+
+                                <VBox spacing="6.0">
+                                    <children>
+                                        <Label style="-fx-font-weight: bold; -fx-font-size: 11;" text="Observations additionnelles (Chambre)" textFill="#495057" />
+                                        <TextArea fx:id="txtRemarquesStructures" prefHeight="65.0" promptText="Saisir vos remarques spécifiques concernant la structure ou le mobilier de la chambre..." wrapText="true" />
+                                    </children>
+                                </VBox>
+                            </children>
+                        </VBox>
+
+                        <VBox spacing="15.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #E2E8F0; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 20;">
+                            <children>
+                                <Label text="✍️ CLÔTURE DU DOSSIER &amp; SIGNATURES" textFill="#1A365D">
+                                    <font>
+                                        <Font name="System Bold" size="14.0" />
+                                    </font>
+                                </Label>
+
+                                <HBox spacing="20.0">
+                                    <children>
+                                        <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                                            <children>
+                                                <Label style="-fx-font-weight: bold; -fx-font-size: 12;" text="Fait à" textFill="#495057" />
+                                                <TextField fx:id="txtFaitA" prefHeight="35.0" promptText="Lieu de signature" />
+                                            </children>
+                                        </VBox>
+                                        <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                                            <children>
+                                                <Label style="-fx-font-weight: bold; -fx-font-size: 12;" text="Date de Signature" textFill="#495057" />
+                                                <DatePicker fx:id="datePickerCloture" maxWidth="1.7976931348623157E308" prefHeight="35.0" promptText="JJ/MM/AAAA" />
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </HBox>
+
+                                <HBox spacing="20.0">
+                                    <children>
+                                        <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                                            <children>
+                                                <Label style="-fx-font-weight: bold; -fx-font-size: 12;" text="Nom Hébergeant" textFill="#495057" />
+                                                <TextField fx:id="txtHebNom" prefHeight="35.0" promptText="Nom" />
+                                            </children>
+                                        </VBox>
+                                        <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                                            <children>
+                                                <Label style="-fx-font-weight: bold; -fx-font-size: 12;" text="Prénom Hébergeant" textFill="#495057" />
+                                                <TextField fx:id="txtHebPrenom" prefHeight="35.0" promptText="Prénom" />
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </HBox>
+
+                                <HBox spacing="20.0">
+                                    <children>
+                                        <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                                            <children>
+                                                <Label style="-fx-font-weight: bold; -fx-font-size: 12;" text="Nom Hébergé" textFill="#495057" />
+                                                <TextField fx:id="txtHbgNom" prefHeight="35.0" promptText="Nom" />
+                                            </children>
+                                        </VBox>
+                                        <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                                            <children>
+                                                <Label style="-fx-font-weight: bold; -fx-font-size: 12;" text="Prénom Hébergé" textFill="#495057" />
+                                                <TextField fx:id="txtHbgPrenom" prefHeight="35.0" promptText="Prénom" />
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+
+                        <HBox alignment="CENTER_RIGHT" spacing="15.0" style="-fx-padding: 10 0 10 0;">
+                            <children>
+                                <Button mnemonicParsing="false" onAction="#retourFormulaire" prefHeight="40.0" style="-fx-background-color: #E2E8F0; -fx-text-fill: #4A5568; -fx-font-weight: bold; -fx-font-size: 13; -fx-padding: 10 25; -fx-background-radius: 6; -fx-cursor: hand;" text="⬅ Retour" />
+                                <Button mnemonicParsing="false" onAction="#signerEtExporter" prefHeight="45.0" style="-fx-background-color: #198754; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14; -fx-padding: 10 30; -fx-background-radius: 6; -fx-cursor: hand;" text="✍️ Signer et Exporter le PDF final" />
+                            </children>
+                        </HBox>
+
+                    </children>
+                </VBox>
+            </content>
+        </ScrollPane>
+
+        <VBox fx:id="overlayChargement" alignment="CENTER" mouseTransparent="false" spacing="18.0" style="-fx-background-color: rgba(0, 0, 0, 0.6);" visible="false">
+            <children>
+                <ProgressIndicator prefHeight="75.0" prefWidth="75.0" style="-fx-progress-color: #FFFFFF;" />
+                <Label text="Génération du document PDF officiel en cours..." textFill="WHITE">
+                    <font>
+                        <Font name="System Bold" size="16.0" />
+                    </font>
+                </Label>
+                <Label text="Veuillez patienter, cette opération peut prendre quelques secondes." textFill="#E2E8F0">
+                    <font>
+                        <Font size="13.0" />
+                    </font>
+                </Label>
+            </children>
+        </VBox>
+
+    </children>
+</StackPane>

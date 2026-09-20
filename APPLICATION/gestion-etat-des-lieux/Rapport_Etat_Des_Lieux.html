@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Rapport de Constat d'Hébergement</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
+            color: #2c3e50;
+            line-height: 1.6;
+            margin: 40px;
+            background-color: #ffffff;
+        }
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #1676f3;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            color: #1676f3;
+            margin: 0;
+            font-size: 28px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .header p {
+            margin: 5px 0 0 0;
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+        .section {
+            background-color: #f8f9fa;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+        .section-title {
+            color: #1676f3;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 0;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #cbd5e1;
+            padding-bottom: 5px;
+        }
+        .section-orange {
+            border-left: 4px solid #e67e22;
+        }
+        .section-orange .section-title {
+            color: #e67e22;
+            border-bottom: 1px solid #fed7aa;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        .field {
+            margin-bottom: 10px;
+        }
+        .label {
+            font-size: 12px;
+            color: #64748b;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .value {
+            font-size: 14px;
+            color: #0f172a;
+            font-weight: 500;
+            margin-top: 2px;
+        }
+        .full-width {
+            grid-column: span 2;
+        }
+        .footer {
+            margin-top: 50px;
+            text-align: center;
+            font-size: 12px;
+            color: #94a3b8;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Haut de page / En-tête réglementaire -->
+<div class="header">
+    <h1>🏠 Constat d'Hébergement</h1>
+    <p>Document officiel d'état des lieux d'entrée ou de sortie</p>
+</div>
+
+<!-- SECTION 1 : Le Constat & Le Logement -->
+<div class="section">
+    <div class="section-title">📋 Informations Générales &amp; Logement</div>
+    <div class="grid">
+        <div class="field">
+            <div class="label">Type de constat</div>
+            <div class="value">[[${typeEDL}]]</div>
+        </div>
+        <div class="field">
+            <div class="label">Date de la visite</div>
+            <div class="value">[[${dateVisite}]]</div>
+        </div>
+        <div class="field">
+            <div class="label">Caractéristique du logement</div>
+            <div class="value">[[${typeLogement}]]</div>
+        </div>
+        <div class="field full-width">
+            <div class="label">Adresse du logement concerné</div>
+            <div class="value">[[${adresseBien}]]</div>
+        </div>
+    </div>
+</div>
+
+<!-- SECTION 2 : L'Hébergeant & L'Hébergé (Côte à côte grâce au Grid HTML) -->
+<div class="grid">
+
+    <!-- Fiche Hébergeant -->
+    <div class="section">
+        <div class="section-title">👤 L'Hébergeant</div>
+        <div class="field">
+            <div class="label">Nom Complet / Raison Sociale</div>
+            <div class="value">[[${nomProprio}]]</div>
+        </div>
+        <div class="field">
+            <div class="label">Téléphone</div>
+            <div class="value">[[${telProprio}]]</div>
+        </div>
+        <div class="field">
+            <div class="label">Adresse Email</div>
+            <div class="value">[[${emailProprio}]]</div>
+        </div>
+        <div class="field">
+            <div class="label">Adresse de Domiciliation</div>
+            <div class="value">[[${adresseProprio}]]</div>
+        </div>
+    </div>
+
+    <!-- Fiche Hébergé -->
+    <div class="section">
+        <div class="section-title">👤 L'Hébergé</div>
+        <div class="field">
+            <div class="label">Nom Complet / Raison Sociale</div>
+            <div class="value">[[${nomLocataire}]]</div>
+        </div>
+        <div class="field">
+            <div class="label">Téléphone</div>
+            <div class="value">[[${telLocataire}]]</div>
+        </div>
+        <div class="field">
+            <div class="label">Adresse Email</div>
+            <div class="value">[[${emailLocataire}]]</div>
+        </div>
+        <div class="field">
+            <div class="label">Adresse de Correspondance</div>
+            <div class="value">[[${adresseLocataire}]]</div>
+        </div>
+    </div>
+
+</div>
+
+<!-- SECTION 3 : Période d'occupation -->
+<div class="section section-orange">
+    <div class="section-title">📅 Période d'Occupation / Cohabitation</div>
+    <div class="grid">
+        <div class="field">
+            <div class="label">Date d'Entrée effective</div>
+            <div class="value">[[${dateEntreeOccupation}]]</div>
+        </div>
+        <div class="field">
+            <div class="label">Date de Sortie effective / prévisionnelle</div>
+            <div class="value">[[${dateSortieOccupation != null ? dateSortieOccupation : 'Non définie'}]]</div>
+        </div>
+    </div>
+</div>
+
+<!-- Bas de page -->
+<div class="footer">
+    Document généré par Immo-Pro Constat - Contrat de cohabitation et d'hébergement réglementaire.
+</div>
+
+</body>
+</html>

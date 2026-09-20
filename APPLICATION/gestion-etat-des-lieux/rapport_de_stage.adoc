@@ -1,0 +1,223 @@
+= NOTE DE SYNTHESE
+:author: [MAYAMBA LUBAKI Duverger]
+:revnumber: 1.0
+:doctype: book
+:toc: left
+:toclevels: 4
+:sectnums:
+:icons: font
+:lang: fr
+
+= NOTE DE SYNTHESE
+== Page de garde
+
+*Titre du rapport :* Analyse et réalisation de missions professionnelles au sein du Centre Information Jeunesse de l'AISNE +
+*Nom et prénom :* MAYAMBA LUBAKI Duverger +
+*Formation :* BTS Services Informatiques aux Organisations +
+*Établissement :* Lycée Paul Claudel +
+*Tuteur pédagogique :* Monsieur RAVRAT Emmanuel +
+*Tuteur entreprise :* Monsieur CHARLIER LIAM +
+*Dates du stage :* 25 Mai au 26 juin 2026( Prolongé du 29 juin au 02 juillet 2026)
+*Entreprise d’accueil :* Centre Information Jeunesse de l'AISNE
+
+<<<
+
+== Remerciements
+
+Je tiens à remercier l’ensemble de l’équipe de Centre Information Jeunesse de l'AISNE à LAON  pour son accueil chaleureux, sa disponibilité et la confiance accordée tout au long de mon stage. Je remercie particulièrement M.CHARLIER Liam pour son accompagnement pendant mon intégration dans la structure, ses conseils et son expertise.
+
+<<<
+
+== Résumé
+
+Ce rapport présente les missions réalisées au sein du Centre Information Jeunesse de l'AISNE , une structure spécialisée dans l'aide aux démarches administratives et sociales. +
+
+
+L’objectif principal du stage était de concevoir une Applicaton de GESTION D'ETAT DES LIEUX.
+Les missions confiées ont permis de développer des compétences en développement WEB, d’analyser les besoins du client en fonction de ses suggestions et avis, et de contribuer à faciliter la vie des personnes avec mon logiciel.
+
+<<<
+
+== 1. Présentation de l’entreprise
+
+=== 1.1 Identité et historique
+
+Le CENTRE INFORMATION JEUNESSE DE L'AISNE (CIJ) a été créée le 30 octobre 1989, +
+Sa forme juridique est *Association déclarée*. Son domaine d’activité est : autres organisations fonctionnant par adhésion volontaire.+
+Il est catégorisé Petite ou Moyenne Entreprise.
+
+Son siège social est domicilié au 56 BOULEVARD GRAS-BRANCOURT 02000 LAON. Elle possède 2 établissements dont 1 est en activit
+
+=== 1.2 Organisation interne
+
+L’entreprise compte aujourd’hui *[nombre]* collaborateurs répartis en plusieurs pôles :
+
+- Pôle [X]
+- Pôle [Y]
+- Pôle [Z]
+
+Un organigramme simplifié est présenté en annexe.
+
+=== 1.3 Enjeux stratégiques
+
+L’entreprise évolue dans un environnement marqué par :
+
+- une concurrence forte,
+- des évolutions technologiques rapides,
+- des attentes clients en mutation.
+
+Ses principaux défis sont : [défis].
+
+<<<
+
+== 2. Contexte et objectifs du stage
+
+=== 2.1 Contexte
+
+J’ai intégré le service *informatique*, dont la mission principale est de concevoir un logiciel. +
+Mon rôle s’inscrivait dans la conception, la structuration et le lancement de l'application sur telephone, tablette et Ordinateur.
+=== 2.2 Objectifs du stage
+
+*Objectifs opérationnels :*
+
+- Réaliser [missions]
+- Contribuer à [projets]
+
+*Objectifs pédagogiques :*
+
+- Développer [compétences]
+- Comprendre [enjeux]
+
+*Objectifs personnels :*
+
+- Gagner en autonomie
+- Renforcer mes compétences en développement web
+
+<<<
+
+== 3. Missions réalisées
+
+=== 3.1 Mission principale : [Conception d'une Application de Gestion d'état des lieux]
+
+==== Contexte
+
+Cette mission s’inscrit dans le cadre de la mise en pratique des connaissances apprises en cours d'informatique dans un milieu professionnel.
+
+==== Objectifs
+
+- [Objectif 1]
+- [Objectif 2]
+
+==== Méthodologie
+
+Pour mener à bien cette mission, j’ai utilisé :
+
+- Outils : IntellIJ IDEA , Android Studio ( Environnement de développement) +
+- Langage Utilisé : Java, CSS, HTML,
+- Techniques : [analyse, diagnostic, planification]
+
+==== Réalisations
+
+- Étude du cahier des charges livré par l'entreprise
+- Mise en place du plan de conception du logiciel
+- Production de gestion_etat_des_lieux.apk
+
+==== Résultats
+
+- Amélioration de [X]
+- Gain de [temps, qualité]
+- Contribution à produire plus vite des rapports d'état des lieux.
+
+==== Analyse critique
+
+Cette mission m’a permis de comprendre [enjeux], mais a également révélé des difficultés telles que [difficultés].
+
+<<<
+
+=== 3.2 Missions secondaires
+
+==== Mission 2 : [Titre]
+
+- Contexte : [description]
+- Actions : [liste]
+- Résultats : [résultats]
+- Compétences mobilisées : [compétences]
+
+==== Mission 3 : [Titre]
+
+- Contexte
+- Actions
+- Résultats
+- Compétences
+
+<<<
+
+== 4. Analyse, résultats et apports
+
+=== 4.1 Analyse des résultats
+
+Les actions menées ont permis :
+
+- d’optimiser [processus],
+- de renforcer [élément],
+- d’améliorer [indicateur].
+
+=== 4.2 Difficultés rencontrées
+
+Les principales difficultés ont été :
+
+- techniques : [exemples],
+- organisationnelles : [exemples],
+- relationnelles : [exemples].
+
+Des solutions ont été mises en place : [solutions].
+
+=== 4.3 Compétences développées
+
+- *Techniques :* [logiciels, méthodes]
+- *Transversales :* communication, autonomie, gestion du temps
+- *Professionnelles :* adaptation, prise d’initiative
+
+<<<
+
+== 5. Bilan personnel et perspectives
+
+=== 5.1 Apports du stage
+
+Ce stage m’a permis de :
+
+- comprendre le fonctionnement d’une entreprise,
+- appliquer mes connaissances théoriques dans un contexte structuré et organisé,
+- développer de nouvelles compétences en tant que développeur.
+
+=== 5.2 Perspectives
+
+À l’issue de ce stage :
+
+- l’entreprise peut poursuivre l'utilisation libre de mon logiciel,
+- ce stage confirme mon intérêt pour le développement et la création d'Applications.
+
+<<<
+
+== 6. Conclusion
+
+Ce stage a constitué une expérience enrichissante tant sur le plan professionnel que personnel.
+Les missions confiées m’ont permis d’acquérir des compétences solides, de comprendre les enjeux du secteur et de confirmer mon projet professionnel.
+
+<<<
+
+== 7. Annexes
+
+- Organigramme
+- Tableaux de résultats
+- Captures d’écran
+- Documents internes autorisés
+
+<<<
+
+== 8. Bibliographie
+
+- Norme APA ou institutionnelle
+- Sites web consultés
+- Documents internes (si autorisés)
+

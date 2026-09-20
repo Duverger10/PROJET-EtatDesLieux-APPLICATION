@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane fitToWidth="true" prefHeight="750.0" prefWidth="950.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.application.controller.LesTroisTableaux">
+    <content>
+        <VBox spacing="25.0" style="-fx-background-color: #ffffff;">
+            <padding>
+                <Insets bottom="25.0" left="25.0" right="25.0" top="25.0" />
+            </padding>
+            <children>
+                <VBox spacing="5.0" style="-fx-border-color: #e2e8f0; -fx-border-width: 0 0 2 0; -fx-padding: 0 0 15 0;">
+                    <children>
+                        <Label text="ÉTAPES 2/3 : INVENTAIRE DÉTAILLÉ DES MOBILIERS ET ÉQUIPEMENTS" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #1a365d;" />
+                    </children>
+                </VBox>
+
+                <VBox spacing="8.0">
+                    <children>
+                        <Label text="🛋️ Espace Salon / Cuisine" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #2b6cb0;" />
+                        <TableView fx:id="tablePage6" prefHeight="220.0" style="-fx-focus-color: transparent;" />
+                    </children>
+                </VBox>
+
+                <VBox spacing="8.0">
+                    <children>
+                        <Label text="🚿 Espace Hygiène &amp; Sanitaires" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #2b6cb0;" />
+                        <TableView fx:id="tablePage10" prefHeight="220.0" style="-fx-focus-color: transparent;" />
+                    </children>
+                </VBox>
+
+                <VBox spacing="8.0">
+                    <children>
+                        <Label text="🛏️ Espace Chambre Privée" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #2b6cb0;" />
+                        <TableView fx:id="tablePage13" prefHeight="220.0" style="-fx-focus-color: transparent;" />
+                    </children>
+                </VBox>
+
+                <HBox alignment="CENTER_RIGHT" spacing="15.0" style="-fx-border-color: #e2e8f0; -fx-border-width: 2 0 0 0; -fx-padding: 15 0 0 0;">
+                    <children>
+                        <Button mnemonicParsing="false" onAction="#onBoutonRetourClic" style="-fx-background-color: #edf2f7; -fx-text-fill: #2d3748; -fx-font-weight: bold; -fx-padding: 10 20; -fx-cursor: hand;" text="Retour" />
+                        <Button mnemonicParsing="false" onAction="#onBoutonSuivantClic" style="-fx-background-color: #3182ce; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 25; -fx-cursor: hand;" text="Suivant ⏭" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </content>
+</ScrollPane>

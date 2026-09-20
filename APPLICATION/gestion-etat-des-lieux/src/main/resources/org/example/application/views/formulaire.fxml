@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<ScrollPane fx:id="scrollPanePrincipal" fitToWidth="true" prefHeight="750.0" prefWidth="1000.0" style="-fx-background-color: #F4F6F9;" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.application.controller.FormulaireController">
+    <content>
+        <VBox spacing="20.0" style="-fx-background-color: #F4F6F9;">
+            <padding>
+                <Insets bottom="25.0" left="25.0" right="25.0" top="25.0" />
+            </padding>
+            <children>
+
+                <fx:define>
+                    <ToggleGroup fx:id="typeEDLGroup" />
+                    <ToggleGroup fx:id="typeBienGroup" />
+                    <ToggleGroup fx:id="statutOccupantGroup" />
+                </fx:define>
+
+                <VBox alignment="CENTER" spacing="5.0">
+                    <children>
+                        <Label text="CONSTAT COHABITATION INTERGENERATIONNELLE" textFill="#007BFF">
+                            <font>
+                                <Font name="System Bold" size="22.0" />
+                            </font>
+                        </Label>
+                        <Label text="Dossier d'initialisation réglementaire" textFill="#6C757D">
+                            <font>
+                                <Font size="13.0" />
+                            </font>
+                        </Label>
+                    </children>
+                    <VBox.margin>
+                        <Insets bottom="10.0" />
+                    </VBox.margin>
+                </VBox>
+
+                <VBox spacing="15.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #E2E8F0; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 20;">
+                    <children>
+                        <Label text="🗂️ Informations générales" textFill="#007BFF">
+                            <font>
+                                <Font name="System Bold" size="14.0" />
+                            </font>
+                        </Label>
+
+                        <HBox spacing="20.0">
+                            <children>
+                                <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                                    <children>
+                                        <Label text="Date de l'état des lieux" textFill="#495057" style="-fx-font-weight: bold; -fx-font-size: 12;" />
+                                        <DatePicker fx:id="pickerDateEDL" maxWidth="1.7976931348623157E308" prefHeight="35.0" promptText="JJ/MM/AAAA" />
+                                    </children>
+                                </VBox>
+                                <VBox prefWidth="250.0" spacing="6.0">
+                                    <children>
+                                        <Label text="Type de Constat" textFill="#495057" style="-fx-font-weight: bold; -fx-font-size: 12;" />
+                                        <HBox alignment="CENTER_LEFT" prefHeight="35.0" spacing="20.0">
+                                            <children>
+                                                <RadioButton fx:id="radioEntree" mnemonicParsing="false" selected="true" text="Entrée" toggleGroup="$typeEDLGroup" />
+                                                <RadioButton fx:id="radioSortie" mnemonicParsing="false" text="Sortie" toggleGroup="$typeEDLGroup" />
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </HBox>
+
+                        <HBox spacing="20.0">
+                            <children>
+                                <VBox prefWidth="280.0" spacing="6.0">
+                                    <children>
+                                        <Label text="Caractéristiques du logement" textFill="#495057" style="-fx-font-weight: bold; -fx-font-size: 12;" />
+                                        <VBox spacing="8.0" style="-fx-padding: 2 0 0 0;">
+                                            <children>
+                                                <HBox spacing="15.0" alignment="CENTER_LEFT">
+                                                    <children>
+                                                        <RadioButton fx:id="radioMaison" mnemonicParsing="false" selected="true" text="Maison" toggleGroup="$typeBienGroup" />
+                                                        <RadioButton fx:id="radioAppartement" mnemonicParsing="false" text="Appartement" toggleGroup="$typeBienGroup" />
+                                                    </children>
+                                                </HBox>
+                                                <HBox spacing="15.0" alignment="CENTER_LEFT">
+                                                    <children>
+                                                        <RadioButton fx:id="radioLocataire" mnemonicParsing="false" selected="true" text="Locataire" toggleGroup="$statutOccupantGroup" />
+                                                        <RadioButton fx:id="radioProprietaire" mnemonicParsing="false" text="Propriétaire" toggleGroup="$statutOccupantGroup" />
+                                                    </children>
+                                                </HBox>
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </VBox>
+                                <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                                    <children>
+                                        <Label text="Adresse du Logement" textFill="#495057" style="-fx-font-weight: bold; -fx-font-size: 12;" />
+                                        <TextField fx:id="txtAdresseBien" prefHeight="35.0" promptText="Adresse complète du bien concerné" />
+                                    </children>
+                                </VBox>
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+
+                <VBox spacing="15.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #E2E8F0; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 20;">
+                    <children>
+                        <Label text="👤 L'Hébergeant" textFill="#1A252C">
+                            <font>
+                                <Font name="System Bold" size="14.0" />
+                            </font>
+                        </Label>
+                        <HBox spacing="20.0">
+                            <children>
+                                <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                                    <children>
+                                        <Label text="Nom Complet / Raison Sociale" textFill="#495057" style="-fx-font-weight: bold; -fx-font-size: 12;" />
+                                        <TextField fx:id="txtNomHebergeant" prefHeight="35.0" />
+                                    </children>
+                                </VBox>
+                                <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                                    <children>
+                                        <Label text="Date de Naissance" textFill="#495057" style="-fx-font-weight: bold; -fx-font-size: 12;" />
+                                        <DatePicker fx:id="pickerNaissanceHebergeant" maxWidth="1.7976931348623157E308" prefHeight="35.0" promptText="JJ/MM/AAAA" />
+                                    </children>
+                                </VBox>
+                            </children>
+                        </HBox>
+                        <HBox spacing="20.0">
+                            <children>
+                                <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                                    <children>
+                                        <Label text="Numéro de Téléphone" textFill="#495057" style="-fx-font-weight: bold; -fx-font-size: 12;" />
+                                        <TextField fx:id="txtTelHebergeant" prefHeight="35.0" />
+                                    </children>
+                                </VBox>
+                                <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                                    <children>
+                                        <Label text="Adresse Mail" textFill="#495057" style="-fx-font-weight: bold; -fx-font-size: 12;" />
+                                        <TextField fx:id="txtEmailHebergeant" prefHeight="35.0" />
+                                    </children>
+                                </VBox>
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+
+                <VBox spacing="15.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #E2E8F0; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 20;">
+                    <children>
+                        <Label text="👤 L'Hébergé" textFill="#1A252C">
+                            <font>
+                                <Font name="System Bold" size="14.0" />
+                            </font>
+                        </Label>
+                        <HBox spacing="20.0">
+                            <children>
+                                <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                                    <children>
+                                        <Label text="Nom Complet / Raison Sociale" textFill="#495057" style="-fx-font-weight: bold; -fx-font-size: 12;" />
+                                        <TextField fx:id="txtNomHeberge" prefHeight="35.0" />
+                                    </children>
+                                </VBox>
+                                <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                                    <children>
+                                        <Label text="Date de Naissance" textFill="#495057" style="-fx-font-weight: bold; -fx-font-size: 12;" />
+                                        <DatePicker fx:id="pickerNaissanceHeberge" maxWidth="1.7976931348623157E308" prefHeight="35.0" promptText="JJ/MM/AAAA" />
+                                    </children>
+                                </VBox>
+                            </children>
+                        </HBox>
+                        <HBox spacing="20.0">
+                            <children>
+                                <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                                    <children>
+                                        <Label text="Numéro de Téléphone" textFill="#495057" style="-fx-font-weight: bold; -fx-font-size: 12;" />
+                                        <TextField fx:id="txtTelHeberge" prefHeight="35.0" />
+                                    </children>
+                                </VBox>
+                                <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                                    <children>
+                                        <Label text="Adresse Mail" textFill="#495057" style="-fx-font-weight: bold; -fx-font-size: 12;" />
+                                        <TextField fx:id="txtEmailHeberge" prefHeight="35.0" />
+                                    </children>
+                                </VBox>
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+
+                <VBox spacing="15.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #E2E8F0; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 20;">
+                    <children>
+                        <Label text="📅 Durée de la cohabitation" textFill="#E67E22">
+                            <font>
+                                <Font name="System Bold" size="14.0" />
+                            </font>
+                        </Label>
+                        <HBox spacing="20.0">
+                            <children>
+                                <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                                    <children>
+                                        <Label text="Date d'Entrée " textFill="#495057" style="-fx-font-weight: bold; -fx-font-size: 12;" />
+                                        <DatePicker fx:id="pickerDateEntreeOcc" maxWidth="1.7976931348623157E308" prefHeight="35.0" promptText="JJ/MM/AAAA" />
+                                    </children>
+                                </VBox>
+                                <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                                    <children>
+                                        <Label text="Date de Sortie " textFill="#495057" style="-fx-font-weight: bold; -fx-font-size: 12;" />
+                                        <DatePicker fx:id="pickerDateSortieOcc" maxWidth="1.7976931348623157E308" prefHeight="35.0" promptText="JJ/MM/AAAA" />
+                                    </children>
+                                </VBox>
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+
+                <HBox alignment="CENTER" style="-fx-padding: 10 0 10 0;">
+                    <children>
+                        <Button mnemonicParsing="false" onAction="#onBoutonSuivantClic" prefHeight="45.0" style="-fx-background-color: #0D6EFD; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14; -fx-padding: 10 30; -fx-background-radius: 6; -fx-cursor: hand;" text="Accéder à l'Inspection ➔" />
+                    </children>
+                </HBox>
+
+            </children>
+        </VBox>
+    </content>
+</ScrollPane>
